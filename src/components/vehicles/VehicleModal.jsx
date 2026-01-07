@@ -8,7 +8,7 @@ export default function VehicleModal({ isOpen, onClose, vehicle = null, onSave }
     'White', 'Black', 'Silver', 'Grey', 'Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Brown', 'Other'
   ];
 
-  const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+  const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
 
   const [carNames, setCarNames] = useState([]);
 

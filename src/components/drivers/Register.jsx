@@ -11,7 +11,7 @@ import {
 } from '../ui/Table';
 import { Edit, Trash2, X } from 'lucide-react';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
 
 const Register = () => {
     const { user } = useAuth();

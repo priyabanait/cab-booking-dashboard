@@ -49,8 +49,8 @@ export default function PlanModal({ isOpen, onClose, initial = null, onSave, api
     if (!slabData.rows.length) return toast.error('Add at least one rent slab');
     try {
       setSaving(true);
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token') || 'mock';
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token') || 'mock';
       let payload = {
         name: form.name,
         category: 'standard',

@@ -299,23 +299,23 @@ const bookings = await Booking.find({ user: user._id });
 
 ```bash
 # 1. Signup
-curl -X POST http://localhost:5000/api/auth/signup \
+curl -X POST https://cabbooking-backend.vercel.app/api/auth/signup \
   -H "Content-Type: application/json" \
   -d '{"name":"John Doe","mobile":"9876543210","password":"pass123"}'
 
 # Save the token from response
 
 # 2. Complete Registration
-curl -X POST http://localhost:5000/api/registration \
+curl -X POST https://cabbooking-backend.vercel.app/api/registration \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -d '{"fullName":"John Doe","email":"john@example.com","gender":"male"}'
 
 # 3. Get Vehicle Types
-curl http://localhost:5000/api/vehicles
+curl https://cabbooking-backend.vercel.app/api/vehicles
 
 # 4. Create Booking
-curl -X POST http://localhost:5000/api/bookings \
+curl -X POST https://cabbooking-backend.vercel.app/api/bookings \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -d '{"pickup":{"address":"Location A","coordinates":[77.5,12.9]},"dropoff":{"address":"Location B","coordinates":[77.6,12.8]},"vehicleType":"sedan","fare":150,"distance":10}'

@@ -63,7 +63,7 @@ export default function DriverEnrollments() {
       setLoading(true);
       setError(null);
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
         
         // Fetch enrollments
         const enrollRes = await fetch(`${API_BASE}/api/static/driver-enrollments`);
@@ -143,7 +143,7 @@ export default function DriverEnrollments() {
     try {
       setLoading(true);
       setError(null);
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
       
       const [enrollRes, driversRes, plansRes] = await Promise.all([
         fetch(`${API_BASE}/api/static/driver-enrollments`),
@@ -182,8 +182,8 @@ export default function DriverEnrollments() {
     try {
       setLoading(true);
       setError(null);
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token');
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token');
       
       const res = await fetch(`${API_BASE}/api/static/driver-enrollments/sync`, {
         method: 'POST',
@@ -213,8 +213,8 @@ export default function DriverEnrollments() {
   const handleDelete = async (enrollmentId) => {
     if (window.confirm('Are you sure you want to delete this enrollment?')) {
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-        const token = localStorage.getItem('udriver_token');
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+        const token = localStorage.getItem('cabbooking_token');
         
         const res = await fetch(`${API_BASE}/api/static/driver-enrollments/${enrollmentId}`, {
           method: 'DELETE',
@@ -258,8 +258,8 @@ export default function DriverEnrollments() {
 
   const handleSaveEnrollment = async () => {
     try {
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token');
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token');
       
       if (formData.id) {
         // Update existing

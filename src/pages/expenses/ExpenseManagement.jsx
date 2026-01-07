@@ -50,7 +50,7 @@ export default function ExpenseManagement() {
     (async () => {
       setLoading(true); setError(null);
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
         const res = await fetch(`${API_BASE}/api/expenses?limit=1000`);
         if (!res.ok) throw new Error(`Failed to load expenses: ${res.status}`);
         const result = await res.json();
@@ -80,7 +80,7 @@ export default function ExpenseManagement() {
     let mounted = true;
     (async () => {
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
         const res = await fetch(`${API_BASE}/api/expenses/categories`);
         if (res.ok) {
           const cats = await res.json();
@@ -181,8 +181,8 @@ export default function ExpenseManagement() {
         default:
           return;
       }
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token');
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token');
       const res = await fetch(`${API_BASE}/api/expenses/${expenseId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', ...(token?{ Authorization: `Bearer ${token}`}: {}) },
@@ -201,8 +201,8 @@ export default function ExpenseManagement() {
     if (!hasPermission(PERMISSIONS.EXPENSES_DELETE)) return;
     if (!window.confirm('Delete this expense?')) return;
     try {
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token');
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token');
       const res = await fetch(`${API_BASE}/api/expenses/${expenseId}`, {
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -221,8 +221,8 @@ export default function ExpenseManagement() {
   };
 
   const handleSaveExpense = async (expenseData) => {
-    const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-    const token = localStorage.getItem('udriver_token');
+    const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+    const token = localStorage.getItem('cabbooking_token');
     
     if (selectedExpense) {
       // Update existing expense
@@ -262,8 +262,8 @@ export default function ExpenseManagement() {
 
   const handleChangeExpenseStatus = async (expenseId, newStatus) => {
     try {
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-      const token = localStorage.getItem('udriver_token');
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+      const token = localStorage.getItem('cabbooking_token');
       const update = { status: newStatus };
       if (newStatus === 'approved') {
         update.approvedBy = 'Current User';
@@ -597,7 +597,7 @@ export default function ExpenseManagement() {
                           title="View Details"
                           onClick={async () => {
                             try {
-                              const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+                              const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
                               const res = await fetch(`${API_BASE}/api/expenses/${expense.id}`);
                               if (!res.ok) throw new Error('Failed to fetch expense');
                               const full = await res.json();

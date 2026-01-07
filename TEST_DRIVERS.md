@@ -5,13 +5,13 @@
 ### Create a test driver:
 
 ```bash
-curl -X POST http://localhost:5000/api/driver-signup/signup \
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/signup \
   -H "Content-Type: application/json" \
   -d "{\"fullName\":\"Test Driver 1\",\"mobile\":\"1111111111\",\"password\":\"test123\"}"
 ```
 
 ```bash
-curl -X POST http://localhost:5000/api/driver-signup/signup \
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/signup \
   -H "Content-Type: application/json" \
   -d "{\"fullName\":\"Test Driver 2\",\"mobile\":\"2222222222\",\"password\":\"test123\"}"
 ```

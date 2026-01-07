@@ -121,7 +121,7 @@ Automatic driver assignment system that finds nearby available drivers when a ri
 ### Create a Ride (Frontend)
 ```javascript
 // User books a ride
-const response = await fetch('http://localhost:5000/api/scheduled-rides', {
+const response = await fetch('https://cabbooking-backend.vercel.app/api/scheduled-rides', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({

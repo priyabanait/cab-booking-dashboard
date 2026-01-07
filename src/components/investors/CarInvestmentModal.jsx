@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
 
 export default function CarInvestmentModal({ isOpen, onClose, onSuccess, carInvestment }) {
   const [form, setForm] = useState({

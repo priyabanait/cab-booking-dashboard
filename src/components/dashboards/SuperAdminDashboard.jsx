@@ -57,7 +57,7 @@ export default function SuperAdminDashboard() {
     (async () => {
       setLoading(true);
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
         
         // Fetch all data in parallel
         const [

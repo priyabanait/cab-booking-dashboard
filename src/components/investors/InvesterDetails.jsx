@@ -56,7 +56,7 @@ import CarInvestmentModal from '../../components/investors/CarInvestmentModal';
   };
 
 // Centralized API base (falls back to local backend). Using explicit base + GET for reads for clarity.
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
 
 
 export default function InvestmentManagement() {

@@ -190,7 +190,7 @@
         // Driver Socket
         function connectDriver() {
             if (!socket) {
-                socket = io('http://localhost:5000');
+                socket = io('https://cabbooking-backend.vercel.app');
                 
                 socket.on('connect', () => {
                     updateDriverStatus('Connected', true);
@@ -217,7 +217,7 @@
         // User Socket
         function connectUser() {
             if (!userSocket) {
-                userSocket = io('http://localhost:5000');
+                userSocket = io('https://cabbooking-backend.vercel.app');
                 
                 userSocket.on('connect', () => {
                     updateConnectionStatus('Connected', true);

@@ -9,7 +9,7 @@ export default function DriverWalletMessages() {
     async function fetchMessages() {
       setLoading(true);
       try {
-        const res = await axios.get('http://localhost:5000/api/driver-wallet-message');
+        const res = await axios.get('https://cabbooking-backend.vercel.app/api/driver-wallet-message');
         setMessages(res.data);
       } catch (err) {
         setMessages([]);

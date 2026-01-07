@@ -381,21 +381,21 @@ The token is returned in the response after successful signup or login.
 
 **Signup:**
 ```bash
-curl -X POST http://localhost:5000/api/driver-signup/signup \
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/signup \
   -H "Content-Type: application/json" \
   -d '{"fullName":"John Doe","mobile":"1234567890","password":"password123"}'
 ```
 
 **Login:**
 ```bash
-curl -X POST http://localhost:5000/api/driver-signup/login \
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/login \
   -H "Content-Type: application/json" \
   -d '{"mobile":"1234567890","password":"password123"}'
 ```
 
 **Get Profile:**
 ```bash
-curl -X GET http://localhost:5000/api/driver-signup/me \
+curl -X GET https://cabbooking-backend.vercel.app/api/driver-signup/me \
   -H "Authorization: Bearer <your_token>"
 ```
 

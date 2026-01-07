@@ -106,7 +106,7 @@ All API calls are organized in the `/src/services/` directory:
 ### 1. Environment Configuration
 Create a `.env` file in the root directory:
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=https://cabbooking-backend.vercel.app/api
 ```
 
 ### 2. Install Dependencies

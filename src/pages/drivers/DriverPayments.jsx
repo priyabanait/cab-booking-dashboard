@@ -56,7 +56,7 @@ export default function DriverPayments() {
       setLoading(true);
       setError(null);
       try {
-        const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+        const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
         // Load drivers for selector
         const dRes = await fetch(`${API_BASE}/api/drivers?limit=1000`);
         if (!dRes.ok) throw new Error(`Failed to load drivers: ${dRes.status}`);
@@ -297,7 +297,7 @@ export default function DriverPayments() {
           )}
           <button className="btn btn-primary" onClick={async () => {
             try {
-              const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+              const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
               setLoading(true);
               setError(null);
               // re-fetch drivers and transactions
@@ -623,8 +623,8 @@ export default function DriverPayments() {
                           onClick={async () => {
                             if (!window.confirm('Delete this payment?')) return;
                             try {
-                              const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-                              const token = localStorage.getItem('udriver_token') || 'mock';
+                              const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+                              const token = localStorage.getItem('cabbooking_token') || 'mock';
                               if (payment.txId) {
                                 const res = await fetch(`${API_BASE}/api/transactions/${payment.txId}`, {
                                   method: 'DELETE',
@@ -729,8 +729,8 @@ export default function DriverPayments() {
                   className="btn btn-primary"
                   onClick={async () => {
                     try {
-                      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
-                      const token = localStorage.getItem('udriver_token') || 'mock';
+                      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
+                      const token = localStorage.getItem('cabbooking_token') || 'mock';
                       const payload = {
                         driverId: newPayment.driverId,
                         amount: Number(newPayment.amount) || 0,

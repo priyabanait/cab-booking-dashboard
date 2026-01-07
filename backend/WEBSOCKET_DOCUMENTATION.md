@@ -5,7 +5,7 @@ This WebSocket implementation provides real-time driver location tracking simila
 
 ## Connection
 ```javascript
-const socket = io('http://localhost:5000');
+const socket = io('https://cabbooking-backend.vercel.app');
 ```
 
 ## WebSocket Events
@@ -240,7 +240,7 @@ GET /api/drivers/location/history/:driverId?limit=50
 import io from 'socket.io-client';
 import Geolocation from '@react-native-community/geolocation';
 
-const socket = io('http://localhost:5000');
+const socket = io('https://cabbooking-backend.vercel.app');
 let locationWatcher = null;
 
 // Go online
@@ -288,7 +288,7 @@ function RideBooking() {
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    const newSocket = io('http://localhost:5000');
+    const newSocket = io('https://cabbooking-backend.vercel.app');
     setSocket(newSocket);
 
     // Listen for nearby drivers
@@ -337,7 +337,7 @@ import io from 'socket.io-client';
 
 function AdminDashboard() {
   const [activeDrivers, setActiveDrivers] = useState([]);
-  const socket = io('http://localhost:5000');
+  const socket = io('https://cabbooking-backend.vercel.app');
 
   useEffect(() => {
     // Get all drivers on mount

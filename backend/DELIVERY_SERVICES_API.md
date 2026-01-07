@@ -180,12 +180,12 @@ Authorization: Bearer {token}
 
 ### 1. Seed Services (One-time setup)
 ```bash
-POST http://localhost:5000/api/delivery-services/seed
+POST https://cabbooking-backend.vercel.app/api/delivery-services/seed
 ```
 
 ### 2. User Signs Up
 ```bash
-POST http://localhost:5000/api/auth/signup
+POST https://cabbooking-backend.vercel.app/api/auth/signup
 {
   "name": "John Doe",
   "mobile": "9876543210",
@@ -195,7 +195,7 @@ POST http://localhost:5000/api/auth/signup
 
 ### 3. Complete Registration
 ```bash
-POST http://localhost:5000/api/registration
+POST https://cabbooking-backend.vercel.app/api/registration
 Authorization: Bearer {token}
 {
   "fullName": "John Doe",
@@ -206,12 +206,12 @@ Authorization: Bearer {token}
 
 ### 4. View Available Services
 ```bash
-GET http://localhost:5000/api/delivery-services
+GET https://cabbooking-backend.vercel.app/api/delivery-services
 ```
 
 ### 5. Place Order
 ```bash
-POST http://localhost:5000/api/delivery-orders
+POST https://cabbooking-backend.vercel.app/api/delivery-orders
 Authorization: Bearer {token}
 {
   "serviceType": "Restaurant Delivery",
@@ -225,7 +225,7 @@ Authorization: Bearer {token}
 
 ### 6. Track Order
 ```bash
-GET http://localhost:5000/api/delivery-orders/:orderId
+GET https://cabbooking-backend.vercel.app/api/delivery-orders/:orderId
 Authorization: Bearer {token}
 ```
 

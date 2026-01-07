@@ -108,10 +108,10 @@ To test the backend:
 3. Test endpoints using tools like Postman or curl:
    ```bash
    # Get all drivers
-   curl http://localhost:5000/api/drivers
+   curl https://cabbooking-backend.vercel.app/api/drivers
 
    # Get driver by mobile
-   curl http://localhost:5000/api/drivers/form/mobile/1234567890
+   curl https://cabbooking-backend.vercel.app/api/drivers/form/mobile/1234567890
    ```
 
 ## Status: ✅ All Issues Resolved

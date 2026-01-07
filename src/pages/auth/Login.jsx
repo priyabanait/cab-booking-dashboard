@@ -29,11 +29,11 @@ export default function Login() {
         <div className="text-center">
           <div className="flex justify-center mb-6">
             <div className="w-16 h-16 bg-primary-600 rounded-xl flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">UD</span>
+              <span className="text-2xl font-bold text-white">CB</span>
             </div>
           </div>
           <h2 className="text-3xl font-bold text-gray-900">Welcome back</h2>
-          <p className="mt-2 text-gray-600">Sign in to your UDriver admin account</p>
+          <p className="mt-2 text-gray-600">Sign in to your CabBooking admin account</p>
         </div>
 
         <div className="bg-white rounded-xl shadow-lg p-8">
@@ -133,9 +133,9 @@ export default function Login() {
             <div className="text-sm text-gray-600">
               <p className="font-medium mb-2">Demo Accounts:</p>
               <div className="space-y-1 text-xs">
-                <p><strong>Super Admin:</strong> admin@udrive.com / admin123</p>
-                <p><strong>Manager:</strong> manager@udrive.com / manager123</p>
-                <p><strong>Finance:</strong> finance@udrive.com / finance123</p>
+                <p><strong>Super Admin:</strong> admin@cabbooking.com / admin123</p>
+                <p><strong>Manager:</strong> manager@cabbooking.com / manager123</p>
+                <p><strong>Finance:</strong> finance@cabbooking.com / finance123</p>
               </div>
             </div>
           </div> */}

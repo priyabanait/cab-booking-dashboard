@@ -9,7 +9,7 @@ export default function InvestmentWalletMessages() {
     async function fetchMessages() {
       setLoading(true);
       try {
-        const res = await axios.get('http://localhost:5000/api/investor-wallet-message');
+        const res = await axios.get('https://cabbooking-backend.vercel.app/api/investor-wallet-message');
         setMessages(res.data);
       } catch (err) {
         setMessages([]);

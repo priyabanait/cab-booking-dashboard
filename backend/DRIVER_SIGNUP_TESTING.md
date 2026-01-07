@@ -10,7 +10,7 @@
 ## Test Endpoints (Using REST Client or Postman)
 
 ### 1. Driver Signup ✅
-**Endpoint:** `POST http://localhost:5000/api/driver-signup/signup`
+**Endpoint:** `POST https://cabbooking-backend.vercel.app/api/driver-signup/signup`
 
 **Body (JSON):**
 ```json
@@ -40,7 +40,7 @@
 ---
 
 ### 2. Driver Login ✅
-**Endpoint:** `POST http://localhost:5000/api/driver-signup/login`
+**Endpoint:** `POST https://cabbooking-backend.vercel.app/api/driver-signup/login`
 
 **Body (JSON):**
 ```json
@@ -71,7 +71,7 @@
 ---
 
 ### 3. Get Driver Profile 🔒
-**Endpoint:** `GET http://localhost:5000/api/driver-signup/me`
+**Endpoint:** `GET https://cabbooking-backend.vercel.app/api/driver-signup/me`
 
 **Headers:**
 ```
@@ -96,7 +96,7 @@ Authorization: Bearer YOUR_TOKEN_HERE
 ---
 
 ### 4. Update Driver Profile 🔒
-**Endpoint:** `PUT http://localhost:5000/api/driver-signup/profile`
+**Endpoint:** `PUT https://cabbooking-backend.vercel.app/api/driver-signup/profile`
 
 **Headers:**
 ```
@@ -129,7 +129,7 @@ Authorization: Bearer YOUR_TOKEN_HERE
 ---
 
 ### 5. Update Password 🔒
-**Endpoint:** `PUT http://localhost:5000/api/driver-signup/password`
+**Endpoint:** `PUT https://cabbooking-backend.vercel.app/api/driver-signup/password`
 
 **Headers:**
 ```
@@ -158,7 +158,7 @@ Authorization: Bearer YOUR_TOKEN_HERE
 ---
 
 ### 6. Get All Drivers (Admin) 🔒👑
-**Endpoint:** `GET http://localhost:5000/api/driver-signup/all?page=1&limit=10`
+**Endpoint:** `GET https://cabbooking-backend.vercel.app/api/driver-signup/all?page=1&limit=10`
 
 **Headers:**
 ```
@@ -194,7 +194,7 @@ Authorization: Bearer ADMIN_TOKEN_HERE
 ---
 
 ### 7. Get Driver by ID (Admin) 🔒👑
-**Endpoint:** `GET http://localhost:5000/api/driver-signup/{driver_id}`
+**Endpoint:** `GET https://cabbooking-backend.vercel.app/api/driver-signup/{driver_id}`
 
 **Headers:**
 ```
@@ -204,7 +204,7 @@ Authorization: Bearer ADMIN_TOKEN_HERE
 ---
 
 ### 8. Delete Driver (Admin) 🔒👑
-**Endpoint:** `DELETE http://localhost:5000/api/driver-signup/{driver_id}`
+**Endpoint:** `DELETE https://cabbooking-backend.vercel.app/api/driver-signup/{driver_id}`
 
 **Headers:**
 ```
@@ -217,21 +217,21 @@ Authorization: Bearer ADMIN_TOKEN_HERE
 
 ### 1. Signup
 ```powershell
-curl -X POST http://localhost:5000/api/driver-signup/signup `
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/signup `
   -H "Content-Type: application/json" `
   -d '{"fullName":"Test Driver","mobile":"9876543210","password":"test123"}'
 ```
 
 ### 2. Login
 ```powershell
-curl -X POST http://localhost:5000/api/driver-signup/login `
+curl -X POST https://cabbooking-backend.vercel.app/api/driver-signup/login `
   -H "Content-Type: application/json" `
   -d '{"mobile":"9876543210","password":"test123"}'
 ```
 
 ### 3. Get Profile (replace TOKEN)
 ```powershell
-curl -X GET http://localhost:5000/api/driver-signup/me `
+curl -X GET https://cabbooking-backend.vercel.app/api/driver-signup/me `
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
@@ -242,7 +242,7 @@ curl -X GET http://localhost:5000/api/driver-signup/me `
 ```javascript
 // 1. Signup
 const signup = async () => {
-  const response = await fetch('http://localhost:5000/api/driver-signup/signup', {
+  const response = await fetch('https://cabbooking-backend.vercel.app/api/driver-signup/signup', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -258,7 +258,7 @@ const signup = async () => {
 
 // 2. Login
 const login = async () => {
-  const response = await fetch('http://localhost:5000/api/driver-signup/login', {
+  const response = await fetch('https://cabbooking-backend.vercel.app/api/driver-signup/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -273,7 +273,7 @@ const login = async () => {
 
 // 3. Get Profile
 const getProfile = async (token) => {
-  const response = await fetch('http://localhost:5000/api/driver-signup/me', {
+  const response = await fetch('https://cabbooking-backend.vercel.app/api/driver-signup/me', {
     method: 'GET',
     headers: { 
       'Authorization': `Bearer ${token}`

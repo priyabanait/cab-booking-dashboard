@@ -16,7 +16,7 @@ export function useAuth() {
 const MOCK_USERS = [
   {
     id: 1,
-    email: 'admin@udrive.com',
+    email: 'admin@cabbooking.com',
     password: 'admin123',
     name: 'Admin',
    
@@ -30,7 +30,7 @@ const MOCK_USERS = [
   },
   {
     id: 2,
-    email: 'manager@udrive.com',
+    email: 'manager@cabbooking.com',
     password: 'manager123',
     name: 'Manager',
    
@@ -44,7 +44,7 @@ const MOCK_USERS = [
   },
   {
     id: 3,
-    email: 'finance@udrive.com',
+    email: 'finance@cabbooking.com',
     password: 'finance123',
     name: 'Finance',
    
@@ -58,7 +58,7 @@ const MOCK_USERS = [
   },
   {
     id: 4,
-    email: 'hr@udrive.com',
+    email: 'hr@cabbooking.com',
     password: 'hr123',
     name: 'Lisa Rodriguez',
     role: 'hr_manager',
@@ -72,7 +72,7 @@ const MOCK_USERS = [
   },
   {
     id: 5,
-    email: 'operations@udrive.com',
+    email: 'operations@cabbooking.com',
     password: 'ops123',
     name: 'David Kumar',
     role: 'operations_manager',
@@ -86,7 +86,7 @@ const MOCK_USERS = [
   },
   {
     id: 6,
-    email: 'support@udrive.com',
+    email: 'support@cabbooking.com',
     password: 'support123',
     name: 'Priya Sharma',
     role: 'support_agent',
@@ -100,7 +100,7 @@ const MOCK_USERS = [
   },
   {
     id: 7,
-    email: 'auditor@udrive.com',
+    email: 'auditor@cabbooking.com',
     password: 'audit123',
     name: 'Robert Wilson',
     role: 'auditor',
@@ -119,15 +119,31 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is logged in from localStorage
-    const savedUser = localStorage.getItem('udriver_user');
+    // Migrate legacy storage keys (udriver_* -> cabbooking_*) then load user
+    const legacyUser = localStorage.getItem('udriver_user');
+    const savedUser = localStorage.getItem('cabbooking_user') || legacyUser;
+
+    // Migrate legacy user if present
+    if (legacyUser && !localStorage.getItem('cabbooking_user')) {
+      localStorage.setItem('cabbooking_user', legacyUser);
+      localStorage.removeItem('udriver_user');
+    }
+
+    // Migrate legacy token if present
+    const legacyToken = localStorage.getItem('udriver_token');
+    if (legacyToken && !localStorage.getItem('cabbooking_token')) {
+      localStorage.setItem('cabbooking_token', legacyToken);
+      localStorage.removeItem('udriver_token');
+    }
+
     if (savedUser) {
       try {
         setUser(JSON.parse(savedUser));
       } catch (error) {
-        localStorage.removeItem('udriver_user');
+        localStorage.removeItem('cabbooking_user');
       }
     }
+
     setLoading(false);
   }, []);
 
@@ -143,13 +159,13 @@ export function AuthProvider({ children }) {
         delete userWithoutPassword.password;
         userWithoutPassword.lastLogin = new Date().toISOString();
         setUser(userWithoutPassword);
-        localStorage.setItem('udriver_user', JSON.stringify(userWithoutPassword));
+        localStorage.setItem('cabbooking_user', JSON.stringify(userWithoutPassword));
         toast.success(`Welcome back, ${userWithoutPassword.name}!`);
         setLoading(false);
         return { success: true };
       }
       // If not a mock user, try backend manager login
-      const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
+      const API_BASE = import.meta.env.VITE_API_BASE || 'https://cabbooking-backend.vercel.app';
       const response = await fetch(`${API_BASE}/api/managers/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -190,7 +206,7 @@ export function AuthProvider({ children }) {
 
       userWithoutPassword.lastLogin = new Date().toISOString();
       setUser(userWithoutPassword);
-      localStorage.setItem('udriver_user', JSON.stringify(userWithoutPassword));
+      localStorage.setItem('cabbooking_user', JSON.stringify(userWithoutPassword));
       toast.success(`Welcome back, ${userWithoutPassword.name}!`);
       setLoading(false);
       return { success: true };
@@ -203,7 +219,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('udriver_user');
+    localStorage.removeItem('cabbooking_user');
     toast.success('Logged out successfully');
   };
 
